@@ -1,0 +1,1 @@
+To access protected endpoints in `TodoList.Service`, include a Bearer token in the `Authorization` header.
