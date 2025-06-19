@@ -1,20 +1,35 @@
 ### Service Endpoints
 
-| **URL**                          | **Resource**                | **Purpose**                | **Comment**                       | **User**           | **Password**      |
-|----------------------------------|-----------------------------|----------------------------|-----------------------------------|--------------------|-------------------|
-| `https://localhost:4000/`        | Client                      | Client (In Progress)       | -                                 | -                  | -                 |
-| `https://localhost:8444/`        | Identity Service            | User management            | -                                 | -                  | -                 |
-| `https://localhost:8443/`        | TodoList Service            | Todo management            | -                                 | -                  | -                 |
-| `https://localhost:8444/swagger` | Identity Service Swagger    | API playground             | -                                 | -                  | -                 |
-| `https://localhost:8443/swagger` | TodoList Service Swagger    | API playground             | -                                 | -                  | -                 |
-| `https://localhost:5432`         | PostgreSQL Server           | Main database              | -                                 | `postgres`         | `postgres`        |
-| `http://localhost:5050`          | PgAdmin                     | Database GUI               | Dev mode only                     | `admin@admin.com`  | `admin`           |
+#### Default Resources
+
+| **URL**                              | **Resource**             | **Purpose**                                    | **Comment**                                    | **User**          | **Password** | **Profiles**          |
+|--------------------------------------|--------------------------|------------------------------------------------|------------------------------------------------|-------------------|--------------|-----------------------|
+| `http://localhost:4000`              | Client                   | Local launch.                                  | -                                              | -                 | -            |                       |
+| `http://localhost:5050`              | PgAdmin                  | Database GUI                                   | Dev mode only                                  | `admin@admin.com` | `admin`      | `db`                  |
+| `https://localhost:5432`             | PostgreSQL Server        | Main database                                  | -                                              | `postgres`        | `postgres`   | `tools`               |
+| `http://localhost:8081`              | Identity Service         | User management                                | Local launch.                                  | -                 | -            | -                     |
+| `http://localhost:8080`              | TodoList Service         | Todo management                                | Local launch.                                  | -                 | -            | -                     |
+| `http://localhost:8081/swagger`      | Identity Service Swagger | API playground                                 | Local launch.                                  | -                 | -            | -                     |
+| `http://localhost:8080/swagger`      | TodoList Service Swagger | API playground                                 | Local launch.                                  | -                 | -            | -                     |
+
+#### Proxy Resources
+
+| **URL**                              | **Resource**             | **Purpose**                                    | **Comment**                                    | **User**          | **Password** | **Profiles**          |
+|--------------------------------------|--------------------------|------------------------------------------------|------------------------------------------------|-------------------|--------------|-----------------------|
+| `https://localhost`                  | Client                   | Under proxy when launched with docker compose. | -                                              | -                 | -            | `frontend`            |
+| `https://localhost/identity`         | Identity Service         | User management                                | Docker compose, uses proxy                     | -                 | -            | `backend`, `identity` |
+| `https://localhost/todolist`         | TodoList Service         | Todo management                                | Docker compose, uses proxy                     | -                 | -            | `backend`, `todolist` |
+| `https://localhost/identity/swagger` | Identity Service Swagger | API playground                                 | Docker compose, uses proxy                     | -                 | -            | `backend`, `identity` |
+| `https://localhost/todolist/swagger` | TodoList Service Swagger | API playground                                 | Docker compose, uses proxy                     | -                 | -            | `backend`, `todolist` |
+| `https://localhost/pgadmin`          | PgAdmin                  | Database GUI                                   | Dev mode only                                  | `admin@admin.com` | `admin`      | `tools`               |
 
 ### Https
 
-On Windows you can use `npm run generate:certs` to generate both dotnet and client certs with PowerShell scripts (dotnet has to be installed).
+Https certificates are managed with **Caddy** reverse proxy. You can run `caddy:trust` to install caddy development certificates on windows. It will install caddy, do `caddy run` with our config and execute `caddy trust`.
 
 ### Generate dev certs manualy
+
+ > ⚠️ This method is deprecated for current solution.
 
 To avoid browser HTTPS warnings from the Swagger, generate and install `develpment.pfx` (password: `1111`) to Trusted Root Certification Authorities.
 This enables trusted HTTPS in development (`ASPNETCORE_ENVIRONMENT=Development`).
