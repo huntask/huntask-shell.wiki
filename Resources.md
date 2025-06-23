@@ -1,6 +1,10 @@
 ### Service Endpoints
 
-#### Default Resources
+#### Local Resources
+
+To run .NET services locally run `npm run docker:tools` (it will run db and pgadmin as docker containers) and then launch it in vscode.
+
+![image](https://github.com/user-attachments/assets/5ddd3701-8792-4458-afaf-2929cf758da5)
 
 | **URL**                              | **Resource**             | **Purpose**                                    | **Comment**                                    | **User**          | **Password** | **Profiles**          |
 |--------------------------------------|--------------------------|------------------------------------------------|------------------------------------------------|-------------------|--------------|-----------------------|
@@ -9,8 +13,8 @@
 | `https://localhost:5432`             | PostgreSQL Server        | Main database                                  | -                                              | `postgres`        | `postgres`   | `tools`               |
 | `http://localhost:8081`              | Identity Service         | User management                                | Local launch.                                  | -                 | -            | -                     |
 | `http://localhost:8080`              | TodoList Service         | Todo management                                | Local launch.                                  | -                 | -            | -                     |
-| `http://localhost:8081/swagger`      | Identity Service Swagger | API playground                                 | Local launch.                                  | -                 | -            | -                     |
-| `http://localhost:8080/swagger`      | TodoList Service Swagger | API playground                                 | Local launch.                                  | -                 | -            | -                     |
+| `http://localhost:8081/identity/swagger`      | Identity Service Swagger | API playground                                 | Local launch.                                  | -                 | -            | -                     |
+| `http://localhost:8080/todolist/swagger`      | TodoList Service Swagger | API playground                                 | Local launch.                                  | -                 | -            | -                     |
 
 #### Proxy Resources
 
