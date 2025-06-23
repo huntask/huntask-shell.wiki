@@ -1,5 +1,16 @@
 ### Service Endpoints
 
+#### Proxy Resources
+
+| **URL**                              | **Resource**             | **Purpose**                                    | **Comment**                                    | **User**          | **Password** | **Profiles**          |
+|--------------------------------------|--------------------------|------------------------------------------------|------------------------------------------------|-------------------|--------------|-----------------------|
+| `https://localhost`                  | Client                   | Under proxy when launched with docker compose. | -                                              | -                 | -            | `frontend`            |
+| `https://localhost/identity`         | Identity Service         | User management                                | Docker compose, uses proxy                     | -                 | -            | `backend`, `identity` |
+| `https://localhost/todolist`         | TodoList Service         | Todo management                                | Docker compose, uses proxy                     | -                 | -            | `backend`, `todolist` |
+| `https://localhost/identity/swagger` | Identity Service Swagger | API playground                                 | Docker compose, uses proxy                     | -                 | -            | `backend`, `identity` |
+| `https://localhost/todolist/swagger` | TodoList Service Swagger | API playground                                 | Docker compose, uses proxy                     | -                 | -            | `backend`, `todolist` |
+| `https://localhost/pgadmin`          | PgAdmin                  | Database GUI                                   | Dev mode only                                  | `admin@admin.com` | `admin`      | `tools`               |
+
 #### Local Resources
 
 To run .NET services locally run `npm run docker:tools` (it will run db and pgadmin as docker containers) and then launch it in vscode.
@@ -15,17 +26,6 @@ To run .NET services locally run `npm run docker:tools` (it will run db and pgad
 | `http://localhost:8080`              | TodoList Service         | Todo management                                | Local launch.                                  | -                 | -            | -                     |
 | `http://localhost:8081/identity/swagger`      | Identity Service Swagger | API playground                                 | Local launch.                                  | -                 | -            | -                     |
 | `http://localhost:8080/todolist/swagger`      | TodoList Service Swagger | API playground                                 | Local launch.                                  | -                 | -            | -                     |
-
-#### Proxy Resources
-
-| **URL**                              | **Resource**             | **Purpose**                                    | **Comment**                                    | **User**          | **Password** | **Profiles**          |
-|--------------------------------------|--------------------------|------------------------------------------------|------------------------------------------------|-------------------|--------------|-----------------------|
-| `https://localhost`                  | Client                   | Under proxy when launched with docker compose. | -                                              | -                 | -            | `frontend`            |
-| `https://localhost/identity`         | Identity Service         | User management                                | Docker compose, uses proxy                     | -                 | -            | `backend`, `identity` |
-| `https://localhost/todolist`         | TodoList Service         | Todo management                                | Docker compose, uses proxy                     | -                 | -            | `backend`, `todolist` |
-| `https://localhost/identity/swagger` | Identity Service Swagger | API playground                                 | Docker compose, uses proxy                     | -                 | -            | `backend`, `identity` |
-| `https://localhost/todolist/swagger` | TodoList Service Swagger | API playground                                 | Docker compose, uses proxy                     | -                 | -            | `backend`, `todolist` |
-| `https://localhost/pgadmin`          | PgAdmin                  | Database GUI                                   | Dev mode only                                  | `admin@admin.com` | `admin`      | `tools`               |
 
 ### Https
 
