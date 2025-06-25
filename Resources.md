@@ -31,6 +31,18 @@ To run .NET services locally run `npm run docker:tools` (it will run db and pgad
 
 Https certificates are managed with **Caddy** reverse proxy. You can run `caddy:trust` to install caddy development certificates on windows. It will install caddy, do `caddy run` with our config and execute `caddy trust`.
 
+#### Possible issues
+
+Change powershell execution policy to run scripts:
+```
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+Install Chocolatey (windows package manager)
+```
+Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('[https://community.chocolatey.org/install.ps1'))](https://community.chocolatey.org/install.ps1%27)))
+```
+
 ### Generate dev certs manualy
 
  > ⚠️ This method is deprecated for current solution.
