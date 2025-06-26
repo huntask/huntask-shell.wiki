@@ -9,7 +9,6 @@
 | `https://localhost/todolist`         | TodoList Service         | Todo management                                | Docker compose, uses proxy                     | -                 | -            | `backend`, `todolist` |
 | `https://localhost/identity/swagger` | Identity Service Swagger | API playground                                 | Docker compose, uses proxy                     | -                 | -            | `backend`, `identity` |
 | `https://localhost/todolist/swagger` | TodoList Service Swagger | API playground                                 | Docker compose, uses proxy                     | -                 | -            | `backend`, `todolist` |
-| `https://localhost/pgadmin`          | PgAdmin                  | Database GUI                                   | Dev mode only                                  | `admin@admin.com` | `admin`      | `tools`               |
 
 #### Local Resources
 
