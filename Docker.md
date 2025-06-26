@@ -2,14 +2,13 @@
 
 You can run the docker containers by using preconfigured npm scripts:
 
-| **Name**                 | **Description**                                     |
-|--------------------------|-----------------------------------------------------|
-| `docker:build`           | Builds the stack.                                   |
-| `docker:build:debug`     | Builds the stack and include dev tools into images. |
-| `docker:fullstack`       | Run all backend and frontend.                       |
-| `docker:fullstack:tools` | Run all containers (backend, frontend, tools).      |
-| `docker:identity:tools`  | Runs db, identity service and pgadmin.              |
-| `docker:backend:tools`   | Runs db, identity + todolist service and pgadmin.   |
+| **Name**             | **Description**                                         |
+|----------------------|---------------------------------------------------------|
+| `docker:build`       | Builds the stack.                                       |
+| `docker:build:debug` | Builds the stack and include dev tools into images.     |
+| `docker:run:db`      | Run only db and pgadmin (useful for local development). |
+| `docker:run`         | Run all backend and frontend (Proxy and DB included).   |
+| `docker:run:detach`  | Same as `docker:run` but in detached mode.              |
 
 ### Docker compose
 
