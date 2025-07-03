@@ -4,7 +4,7 @@
 
 | **URL**                              | **Resource**             | **Purpose**                                    | **Comment**                                    | **User**          | **Password** | **Profiles**          |
 |--------------------------------------|--------------------------|------------------------------------------------|------------------------------------------------|-------------------|--------------|-----------------------|
-| `https://localhost`                  | Client                   | Under proxy when launched with docker compose. | -                                              | -                 | -            | `frontend`            |
+| `https://localhost:4000`                 | Client                   | Under proxy when launched with docker compose. | -                                              | -                 | -            | `frontend`            |
 
 #### Local Resources
 
